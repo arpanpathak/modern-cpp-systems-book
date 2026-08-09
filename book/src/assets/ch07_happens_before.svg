@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" font-family="'JetBrains Mono','Fira Code','SF Mono',Menlo,Consolas,monospace">
+  <!-- Night Owl background panel -->
+  <rect x="0" y="0" width="900" height="480" rx="12" fill="#011627" stroke="#1d3b53" stroke-width="2"/>
+  <text x="450" y="40" text-anchor="middle" fill="#82aaff" font-size="16" font-weight="bold" letter-spacing="1">HAPPENS-BEFORE: THE MEMORY MODEL IN ONE PICTURE</text>
+
+  <!-- Thread A -->
+  <rect x="60" y="80" width="340" height="200" rx="10" fill="#01111f" stroke="#addb67" stroke-width="2"/>
+  <text x="230" y="104" text-anchor="middle" fill="#addb67" font-size="13" font-weight="bold">THREAD A (producer)</text>
+  <text x="230" y="134" text-anchor="middle" fill="#d6deeb" font-size="12">data = 42;                 // write</text>
+  <text x="230" y="156" text-anchor="middle" fill="#d6deeb" font-size="12">flag.store(1, release);     // publish</text>
+  <text x="230" y="192" text-anchor="middle" fill="#637777" font-size="11">release: everything BEFORE this</text>
+  <text x="230" y="210" text-anchor="middle" fill="#637777" font-size="11">store is visible to any thread</text>
+  <text x="230" y="228" text-anchor="middle" fill="#637777" font-size="11">that reads the flag with acquire</text>
+
+  <!-- Thread B -->
+  <rect x="500" y="80" width="340" height="200" rx="10" fill="#01111f" stroke="#7fdbca" stroke-width="2"/>
+  <text x="670" y="104" text-anchor="middle" fill="#7fdbca" font-size="13" font-weight="bold">THREAD B (consumer)</text>
+  <text x="670" y="134" text-anchor="middle" fill="#d6deeb" font-size="12">while (flag.load(acquire) == 0); // wait</text>
+  <text x="670" y="156" text-anchor="middle" fill="#d6deeb" font-size="12">use(data);                  // read - SAFE</text>
+  <text x="670" y="192" text-anchor="middle" fill="#637777" font-size="11">acquire: everything AFTER this</text>
+  <text x="670" y="210" text-anchor="middle" fill="#637777" font-size="11">load sees the released writes</text>
+
+  <!-- The edge -->
+  <line x1="400" y1="140" x2="500" y2="140" stroke="#82aaff" stroke-width="3" marker-end="url(#arrowHB)"/>
+  <text x="450" y="120" text-anchor="middle" fill="#82aaff" font-size="12" font-weight="bold">flag (atomic)</text>
+  <text x="450" y="160" text-anchor="middle" fill="#c792ea" font-size="11">synchronizes-with</text>
+  <text x="450" y="176" text-anchor="middle" fill="#c792ea" font-size="11">edge</text>
+
+  <!-- Data race without sync -->
+  <rect x="60" y="310" width="780" height="60" rx="10" fill="#01111f" stroke="#f78c6c" stroke-width="2"/>
+  <text x="450" y="336" text-anchor="middle" fill="#f78c6c" font-size="13" font-weight="bold">NO SYNC = DATA RACE = UB</text>
+  <text x="450" y="358" text-anchor="middle" fill="#d6deeb" font-size="11">t1: x++;  t2: x++;  - if both touch a non-atomic x, the program is UB.</text>
+  <text x="450" y="376" text-anchor="middle" fill="#d6deeb" font-size="11">the compiler and CPU may reorder freely; the result is not even "last write wins".</text>
+
+  <!-- Memory orders table -->
+  <rect x="60" y="396" width="240" height="64" rx="8" fill="#0b2942" stroke="#ffcb8b" stroke-width="1.5"/>
+  <text x="180" y="420" text-anchor="middle" fill="#ffcb8b" font-size="12" font-weight="bold">relaxed</text>
+  <text x="180" y="440" text-anchor="middle" fill="#d6deeb" font-size="11">atomicity only, no ordering</text>
+  <rect x="330" y="396" width="240" height="64" rx="8" fill="#0b2942" stroke="#addb67" stroke-width="1.5"/>
+  <text x="450" y="420" text-anchor="middle" fill="#addb67" font-size="12" font-weight="bold">acquire / release</text>
+  <text x="450" y="440" text-anchor="middle" fill="#d6deeb" font-size="11">one-way ordering (the pair)</text>
+  <rect x="600" y="396" width="240" height="64" rx="8" fill="#0b2942" stroke="#c792ea" stroke-width="1.5"/>
+  <text x="720" y="420" text-anchor="middle" fill="#c792ea" font-size="12" font-weight="bold">seq_cst (default)</text>
+  <text x="720" y="440" text-anchor="middle" fill="#d6deeb" font-size="11">total order; slowest on ARM</text>
+
+  <defs>
+    <marker id="arrowHB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#82aaff"/>
+    </marker>
+  </defs>
+</svg>

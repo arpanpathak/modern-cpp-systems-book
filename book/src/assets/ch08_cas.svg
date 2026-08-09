@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="'JetBrains Mono','Fira Code','SF Mono',Menlo,Consolas,monospace">
+  <!-- Night Owl background panel -->
+  <rect x="0" y="0" width="900" height="500" rx="12" fill="#011627" stroke="#1d3b53" stroke-width="2"/>
+  <text x="450" y="40" text-anchor="middle" fill="#82aaff" font-size="16" font-weight="bold" letter-spacing="1">COMPARE-AND-SWAP: THE LOCK-FREE PRIMITIVE</text>
+
+  <!-- CAS anatomy -->
+  <rect x="60" y="70" width="360" height="140" rx="10" fill="#01111f" stroke="#7fdbca" stroke-width="2"/>
+  <text x="240" y="94" text-anchor="middle" fill="#7fdbca" font-size="13" font-weight="bold">compare_exchange_weak(expected, desired)</text>
+  <text x="240" y="122" text-anchor="middle" fill="#d6deeb" font-size="12">if (*atomic == expected)</text>
+  <text x="240" y="142" text-anchor="middle" fill="#addb67" font-size="12">    *atomic = desired;  return true;</text>
+  <text x="240" y="162" text-anchor="middle" fill="#f78c6c" font-size="12">else</text>
+  <text x="240" y="182" text-anchor="middle" fill="#f78c6c" font-size="12">    expected = *atomic; return false;</text>
+
+  <!-- Loop diagram -->
+  <rect x="480" y="70" width="360" height="60" rx="10" fill="#01111f" stroke="#82aaff" stroke-width="2"/>
+  <text x="660" y="96" text-anchor="middle" fill="#82aaff" font-size="13" font-weight="bold">ATOMIC, INDIVISIBLE - no lock taken</text>
+  <text x="660" y="116" text-anchor="middle" fill="#d6deeb" font-size="11">one RMW instruction: lock cmpxchg (x86) / ldaxr+stlxr (ARM)</text>
+
+  <!-- Retry loop -->
+  <rect x="60" y="250" width="360" height="180" rx="10" fill="#01111f" stroke="#ffcb8b" stroke-width="2"/>
+  <text x="240" y="276" text-anchor="middle" fill="#ffcb8b" font-size="13" font-weight="bold">THE RETRY LOOP (the pattern)</text>
+  <text x="240" y="304" text-anchor="middle" fill="#d6deeb" font-size="12">expected = head.load(relaxed);</text>
+  <text x="240" y="324" text-anchor="middle" fill="#d6deeb" font-size="12">do {</text>
+  <text x="240" y="344" text-anchor="middle" fill="#d6deeb" font-size="12">  desired = make_new(expected);</text>
+  <text x="240" y="364" text-anchor="middle" fill="#d6deeb" font-size="12">} while (!head.compare_exchange_weak(</text>
+  <text x="240" y="384" text-anchor="middle" fill="#d6deeb" font-size="12">             expected, desired, acq_rel));</text>
+  <text x="240" y="410" text-anchor="middle" fill="#637777" font-size="11">on failure, expected is reloaded automatically - retry</text>
+
+  <!-- ABA panel -->
+  <rect x="480" y="250" width="360" height="180" rx="10" fill="#01111f" stroke="#f78c6c" stroke-width="2"/>
+  <text x="660" y="276" text-anchor="middle" fill="#f78c6c" font-size="13" font-weight="bold">THE ABA PROBLEM</text>
+  <text x="660" y="304" text-anchor="middle" fill="#d6deeb" font-size="12">1. read head = A</text>
+  <text x="660" y="324" text-anchor="middle" fill="#d6deeb" font-size="12">2. another thread pops A, frees it,</text>
+  <text x="660" y="344" text-anchor="middle" fill="#d6deeb" font-size="12">   pushes new node that reuses address A</text>
+  <text x="660" y="364" text-anchor="middle" fill="#d6deeb" font-size="12">3. our CAS(A -&gt; B) SUCCEEDS on a node</text>
+  <text x="660" y="384" text-anchor="middle" fill="#d6deeb" font-size="12">   that is no longer ours - corruption</text>
+  <text x="660" y="410" text-anchor="middle" fill="#637777" font-size="11">fixes: tagged pointers, hazard pointers (Ch. 9)</text>
+
+  <!-- Bottom: mutex cost -->
+  <rect x="60" y="440" width="780" height="46" rx="8" fill="#0b2942" stroke="#c792ea" stroke-width="1.5"/>
+  <text x="450" y="460" text-anchor="middle" fill="#c792ea" font-size="12" font-weight="bold">WHY GO LOCK-FREE?</text>
+  <text x="450" y="478" text-anchor="middle" fill="#d6deeb" font-size="11">mutex uncontended: ~15-25 ns; contended: syscall (futex) ~1-5 us. CAS: ~1-5 ns - and a lock-free thread never blocks.</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="'JetBrains Mono','Fira Code','SF Mono',Menlo,Consolas,monospace">
+  <!-- Night Owl background panel -->
+  <rect x="0" y="0" width="900" height="470" rx="12" fill="#011627" stroke="#1d3b53" stroke-width="2"/>
+  <text x="450" y="40" text-anchor="middle" fill="#82aaff" font-size="16" font-weight="bold" letter-spacing="1">THE SPSC RING BUFFER: ONE PRODUCER, ONE CONSUMER, ZERO LOCKS</text>
+
+  <!-- Ring -->
+  <rect x="130" y="100" width="640" height="90" rx="10" fill="#01111f" stroke="#82aaff" stroke-width="2"/>
+  <text x="450" y="126" text-anchor="middle" fill="#82aaff" font-size="12" font-weight="bold">FIXED RING BUFFER: T slots[CAPACITY] - preallocated, no malloc in the hot path</text>
+
+  <!-- Slots -->
+  <rect x="150" y="140" width="52" height="34" rx="5" fill="#0b2942" stroke="#1d3b53" stroke-width="1.5"/>
+  <text x="176" y="162" text-anchor="middle" fill="#637777" font-size="10">0</text>
+  <rect x="208" y="140" width="52" height="34" rx="5" fill="#0b2942" stroke="#1d3b53" stroke-width="1.5"/>
+  <text x="234" y="162" text-anchor="middle" fill="#637777" font-size="10">1</text>
+  <rect x="266" y="140" width="52" height="34" rx="5" fill="#addb67" stroke="#addb67" stroke-width="1.5"/>
+  <text x="292" y="162" text-anchor="middle" fill="#addb67" font-size="10">2 full</text>
+  <rect x="324" y="140" width="52" height="34" rx="5" fill="#addb67" stroke="#addb67" stroke-width="1.5"/>
+  <text x="350" y="162" text-anchor="middle" fill="#addb67" font-size="10">3 full</text>
+  <rect x="382" y="140" width="52" height="34" rx="5" fill="#7fdbca" stroke="#7fdbca" stroke-width="1.5"/>
+  <text x="408" y="162" text-anchor="middle" fill="#7fdbca" font-size="10">4 rd</text>
+  <rect x="440" y="140" width="52" height="34" rx="5" fill="#ffcb8b" stroke="#ffcb8b" stroke-width="1.5"/>
+  <text x="466" y="162" text-anchor="middle" fill="#ffcb8b" font-size="10">5 wr</text>
+  <rect x="498" y="140" width="52" height="34" rx="5" fill="#0b2942" stroke="#1d3b53" stroke-width="1.5"/>
+  <text x="524" y="162" text-anchor="middle" fill="#637777" font-size="10">6</text>
+  <rect x="556" y="140" width="52" height="34" rx="5" fill="#0b2942" stroke="#1d3b53" stroke-width="1.5"/>
+  <text x="582" y="162" text-anchor="middle" fill="#637777" font-size="10">7</text>
+  <rect x="614" y="140" width="52" height="34" rx="5" fill="#0b2942" stroke="#1d3b53" stroke-width="1.5"/>
+  <text x="640" y="162" text-anchor="middle" fill="#637777" font-size="10">...</text>
+  <rect x="672" y="140" width="52" height="34" rx="5" fill="#0b2942" stroke="#1d3b53" stroke-width="1.5"/>
+  <text x="698" y="162" text-anchor="middle" fill="#637777" font-size="10">N-1</text>
+
+  <!-- Producer -->
+  <rect x="60" y="240" width="300" height="80" rx="10" fill="#01111f" stroke="#ffcb8b" stroke-width="2"/>
+  <text x="210" y="266" text-anchor="middle" fill="#ffcb8b" font-size="13" font-weight="bold">PRODUCER (1 thread only)</text>
+  <text x="210" y="292" text-anchor="middle" fill="#d6deeb" font-size="11">write_ptr_++ (relaxed)</text>
+  <text x="210" y="308" text-anchor="middle" fill="#d6deeb" font-size="11">writes slot, then release-store</text>
+  <line x1="360" y1="280" x2="450" y2="280" stroke="#ffcb8b" stroke-width="2.5" marker-end="url(#arrowY)"/>
+  <text x="405" y="268" text-anchor="middle" fill="#ffcb8b" font-size="11">push</text>
+
+  <!-- Consumer -->
+  <rect x="540" y="240" width="300" height="80" rx="10" fill="#01111f" stroke="#7fdbca" stroke-width="2"/>
+  <text x="690" y="266" text-anchor="middle" fill="#7fdbca" font-size="13" font-weight="bold">CONSUMER (1 thread only)</text>
+  <text x="690" y="292" text-anchor="middle" fill="#d6deeb" font-size="11">acquire-load, then reads slot</text>
+  <text x="690" y="308" text-anchor="middle" fill="#d6deeb" font-size="11">read_ptr_++ (relaxed)</text>
+  <line x1="540" y1="280" x2="450" y2="280" stroke="#7fdbca" stroke-width="2.5" marker-end="url(#arrowC)"/>
+  <text x="495" y="268" text-anchor="middle" fill="#7fdbca" font-size="11">pop</text>
+
+  <!-- Why it works -->
+  <rect x="60" y="350" width="780" height="100" rx="10" fill="#0b2942" stroke="#addb67" stroke-width="2"/>
+  <text x="450" y="376" text-anchor="middle" fill="#addb67" font-size="13" font-weight="bold">WHY IT IS CORRECT WITHOUT LOCKS</text>
+  <text x="450" y="400" text-anchor="middle" fill="#d6deeb" font-size="12">each index is written by exactly ONE thread - no two threads ever race on it</text>
+  <text x="450" y="420" text-anchor="middle" fill="#d6deeb" font-size="12">release-store of write_ptr synchronizes-with the acquire-load: the slot data</text>
+  <text x="450" y="440" text-anchor="middle" fill="#d6deeb" font-size="12">is visible before the consumer reads it (Ch. 7's HB edge)</text>
+
+  <defs>
+    <marker id="arrowY" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#ffcb8b"/>
+    </marker>
+    <marker id="arrowC" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#7fdbca"/>
+    </marker>
+  </defs>
+</svg>

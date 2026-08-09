@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" font-family="'JetBrains Mono','Fira Code','SF Mono',Menlo,Consolas,monospace">
+  <!-- Night Owl background panel -->
+  <rect x="0" y="0" width="900" height="480" rx="12" fill="#011627" stroke="#1d3b53" stroke-width="2"/>
+  <text x="450" y="40" text-anchor="middle" fill="#82aaff" font-size="16" font-weight="bold" letter-spacing="1">ERROR HANDLING WITHOUT EXCEPTIONS</text>
+
+  <!-- Why: exceptions off -->
+  <rect x="60" y="70" width="780" height="64" rx="10" fill="#0b2942" stroke="#f78c6c" stroke-width="2"/>
+  <text x="450" y="94" text-anchor="middle" fill="#f78c6c" font-size="13" font-weight="bold">WHY TRADING &amp; CUDA BUILDS COMPILE WITH -fno-exceptions</text>
+  <text x="450" y="118" text-anchor="middle" fill="#d6deeb" font-size="11">exceptions bloat the binary, slow the cold path, and are banned in kernel code - so the error channel must be a VALUE</text>
+
+  <!-- The tools row -->
+  <rect x="60" y="160" width="240" height="120" rx="10" fill="#01111f" stroke="#addb67" stroke-width="2"/>
+  <text x="180" y="186" text-anchor="middle" fill="#addb67" font-size="13" font-weight="bold">1. ERROR CODES</text>
+  <text x="180" y="210" text-anchor="middle" fill="#d6deeb" font-size="11">int/errno style</text>
+  <text x="180" y="228" text-anchor="middle" fill="#d6deeb" font-size="11">cheapest, no type info,</text>
+  <text x="180" y="246" text-anchor="middle" fill="#d6deeb" font-size="11">easy to ignore -</text>
+  <text x="180" y="264" text-anchor="middle" fill="#d6deeb" font-size="11">[[nodiscard]] helps</text>
+
+  <rect x="330" y="160" width="240" height="120" rx="10" fill="#01111f" stroke="#7fdbca" stroke-width="2"/>
+  <text x="450" y="186" text-anchor="middle" fill="#7fdbca" font-size="13" font-weight="bold">2. std::optional&lt;T&gt;</text>
+  <text x="450" y="210" text-anchor="middle" fill="#d6deeb" font-size="11">value or "nothing"</text>
+  <text x="450" y="228" text-anchor="middle" fill="#d6deeb" font-size="11">one byte of overhead</text>
+  <text x="450" y="246" text-anchor="middle" fill="#d6deeb" font-size="11">+ compiler-visible</text>
+  <text x="450" y="264" text-anchor="middle" fill="#d6deeb" font-size="11">"no error info"</text>
+
+  <rect x="600" y="160" width="240" height="120" rx="10" fill="#01111f" stroke="#c792ea" stroke-width="2"/>
+  <text x="720" y="186" text-anchor="middle" fill="#c792ea" font-size="13" font-weight="bold">3. std::expected&lt;T,E&gt;</text>
+  <text x="720" y="210" text-anchor="middle" fill="#d6deeb" font-size="11">value OR error,</text>
+  <text x="720" y="228" text-anchor="middle" fill="#d6deeb" font-size="11">with full error info</text>
+  <text x="720" y="246" text-anchor="middle" fill="#d6deeb" font-size="11">(C++23 - backported</text>
+  <text x="720" y="264" text-anchor="middle" fill="#d6deeb" font-size="11">by libs like tl::expected)</text>
+
+  <!-- expected anatomy -->
+  <text x="60" y="320" fill="#82aaff" font-size="13" font-weight="bold">std::expected&lt;OrderId, ParseError&gt; parse_order(...)</text>
+  <rect x="60" y="336" width="370" height="70" rx="8" fill="#01111f" stroke="#c792ea" stroke-width="2"/>
+  <text x="245" y="360" text-anchor="middle" fill="#c792ea" font-size="12" font-weight="bold">holds EITHER</text>
+  <text x="245" y="384" text-anchor="middle" fill="#addb67" font-size="12">T: the value   (expectation)</text>
+  <text x="470" y="378" fill="#d6deeb" font-size="12">or</text>
+  <rect x="500" y="336" width="340" height="70" rx="8" fill="#01111f" stroke="#f78c6c" stroke-width="2"/>
+  <text x="670" y="360" text-anchor="middle" fill="#f78c6c" font-size="12" font-weight="bold">E: the error (the reason)</text>
+  <text x="670" y="384" text-anchor="middle" fill="#d6deeb" font-size="12">error() - checked, never ignored</text>
+
+  <!-- Caller -->
+  <text x="60" y="450" fill="#637777" font-size="11">caller: if (auto r = parse_order(...)) use(*r); else handle(r.error());</text>
+  <text x="60" y="468" fill="#637777" font-size="11">propagate with .and_then() / .transform_error() - compose pipelines, no throws, no gotos</text>
+</svg>

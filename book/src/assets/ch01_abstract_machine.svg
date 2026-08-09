@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" font-family="'JetBrains Mono','Fira Code','SF Mono',Menlo,Consolas,monospace">
+  <!-- Night Owl background panel -->
+  <rect x="0" y="0" width="900" height="480" rx="12" fill="#011627" stroke="#1d3b53" stroke-width="2"/>
+
+  <!-- Title -->
+  <text x="450" y="40" text-anchor="middle" fill="#82aaff" font-size="16" font-weight="bold" letter-spacing="1">THE ABSTRACT MACHINE &amp; UNDEFINED BEHAVIOR</text>
+
+  <!-- Layer 1: Source code -->
+  <rect x="60" y="70" width="360" height="90" rx="10" fill="#01111f" stroke="#addb67" stroke-width="2"/>
+  <text x="240" y="96" text-anchor="middle" fill="#addb67" font-size="13" font-weight="bold">SOURCE CODE (what you write)</text>
+  <text x="240" y="118" text-anchor="middle" fill="#d6deeb" font-size="12">int x = a[i];          // well-formed</text>
+  <text x="240" y="138" text-anchor="middle" fill="#f78c6c" font-size="12">int y = a[i] + x;       // semantics = rules</text>
+
+  <!-- Arrow 1 -->
+  <line x1="240" y1="160" x2="240" y2="196" stroke="#82aaff" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="262" y="182" fill="#637777" font-size="11">compiler: checks the rules,</text>
+  <text x="262" y="196" fill="#637777" font-size="11">then is allowed to assume them</text>
+
+  <!-- Layer 2: Abstract machine -->
+  <rect x="60" y="200" width="360" height="110" rx="10" fill="#0b2942" stroke="#82aaff" stroke-width="2"/>
+  <text x="240" y="228" text-anchor="middle" fill="#82aaff" font-size="13" font-weight="bold">ABSTRACT MACHINE (what the standard describes)</text>
+  <text x="240" y="250" text-anchor="middle" fill="#d6deeb" font-size="12">sequenced-before, object lifetime,</text>
+  <text x="240" y="268" text-anchor="middle" fill="#d6deeb" font-size="12">storage duration, value categories,</text>
+  <text x="240" y="286" text-anchor="middle" fill="#d6deeb" font-size="12">data races, observable behavior</text>
+
+  <!-- Arrow 2 -->
+  <line x1="240" y1="310" x2="240" y2="346" stroke="#82aaff" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="262" y="332" fill="#637777" font-size="11">as-if rule: any translation is legal</text>
+  <text x="262" y="346" fill="#637777" font-size="11">if observable behavior is preserved</text>
+
+  <!-- Layer 3: Hardware -->
+  <rect x="60" y="350" width="360" height="90" rx="10" fill="#01111f" stroke="#7fdbca" stroke-width="2"/>
+  <text x="240" y="378" text-anchor="middle" fill="#7fdbca" font-size="13" font-weight="bold">TARGET HARDWARE (what actually runs)</text>
+  <text x="240" y="400" text-anchor="middle" fill="#d6deeb" font-size="12">x86-64 / aarch64: registers, cache,</text>
+  <text x="240" y="418" text-anchor="middle" fill="#d6deeb" font-size="12">reordering, speculation - all invisible</text>
+
+  <!-- UB pit on the right -->
+  <rect x="500" y="70" width="340" height="370" rx="10" fill="#01111f" stroke="#f78c6c" stroke-width="2"/>
+  <text x="670" y="96" text-anchor="middle" fill="#f78c6c" font-size="13" font-weight="bold">THE UNDEFINED BEHAVIOR ZONE</text>
+
+  <rect x="530" y="116" width="280" height="58" rx="8" fill="#0b2942" stroke="#f78c6c" stroke-width="1.5"/>
+  <text x="670" y="138" text-anchor="middle" fill="#d6deeb" font-size="12">out-of-bounds read / write</text>
+  <text x="670" y="158" text-anchor="middle" fill="#637777" font-size="11">int y = a[i];  // i is out of range</text>
+
+  <rect x="530" y="186" width="280" height="58" rx="8" fill="#0b2942" stroke="#f78c6c" stroke-width="1.5"/>
+  <text x="670" y="208" text-anchor="middle" fill="#d6deeb" font-size="12">use after free / dangling pointer</text>
+  <text x="670" y="228" text-anchor="middle" fill="#637777" font-size="11">delete p;  *p = 1;  // use after free</text>
+
+  <rect x="530" y="256" width="280" height="58" rx="8" fill="#0b2942" stroke="#f78c6c" stroke-width="1.5"/>
+  <text x="670" y="278" text-anchor="middle" fill="#d6deeb" font-size="12">data race (two threads, no sync)</text>
+  <text x="670" y="298" text-anchor="middle" fill="#637777" font-size="11">t1: x++;   t2: x++;  // race</text>
+
+  <rect x="530" y="326" width="280" height="58" rx="8" fill="#0b2942" stroke="#f78c6c" stroke-width="1.5"/>
+  <text x="670" y="348" text-anchor="middle" fill="#d6deeb" font-size="12">signed overflow / null deref</text>
+  <text x="670" y="368" text-anchor="middle" fill="#637777" font-size="11">int z = INT_MAX + 1;  // UB</text>
+
+  <!-- Trap door label -->
+  <text x="670" y="412" text-anchor="middle" fill="#f78c6c" font-size="12" font-weight="bold">the compiler may assume these never happen -</text>
+  <text x="670" y="430" text-anchor="middle" fill="#f78c6c" font-size="12">the program can then do ANYTHING</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#82aaff"/>
+    </marker>
+  </defs>
+</svg>

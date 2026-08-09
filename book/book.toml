@@ -1,0 +1,18 @@
+[book]
+title = "Modern C++ Memory-Safe Systems Programming: From First Principles to the NVIDIA & HFT Interview"
+authors = ["Arpan Pathak"]
+language = "en"
+description = "A first-principles, interview-oriented guide to writing modern C++ systems software that is fast, concurrent and memory-safe by construction. The C++ object model and memory model, ownership and RAII, lock-free data structures, low-latency I/O, CUDA systems programming, and a complete lock-free order-book capstone - every concept defined before use, every line of code commented, every idea drawn."
+
+[output.html]
+mathjax-support = true
+no-section-label = true
+site-url = "https://arpanpathak.github.io/modern-cpp-systems-book/"
+git-repository-url = "https://github.com/arpanpathak/modern-cpp-systems-book"
+edit-url-template = "https://github.com/arpanpathak/modern-cpp-systems-book/edit/main/book/src/{path}"
+default-theme = "navy"
+preferred-dark-theme = "navy"
+additional-css = ["custom.css"]
+
+[output.html.print]
+enable = true

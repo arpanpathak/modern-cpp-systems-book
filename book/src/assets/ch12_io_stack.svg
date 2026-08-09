@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 490" font-family="'JetBrains Mono','Fira Code','SF Mono',Menlo,Consolas,monospace">
+  <!-- Night Owl background panel -->
+  <rect x="0" y="0" width="900" height="490" rx="12" fill="#011627" stroke="#1d3b53" stroke-width="2"/>
+  <text x="450" y="40" text-anchor="middle" fill="#82aaff" font-size="16" font-weight="bold" letter-spacing="1">THE I/O STACK: WHERE THE KERNEL TOUCHES EVERY PACKET</text>
+
+  <!-- NIC -->
+  <rect x="60" y="70" width="780" height="52" rx="10" fill="#01111f" stroke="#7fdbca" stroke-width="2"/>
+  <text x="450" y="92" text-anchor="middle" fill="#7fdbca" font-size="13" font-weight="bold">NIC (40/100/200 Gb/s)</text>
+  <text x="450" y="112" text-anchor="middle" fill="#d6deeb" font-size="11">interrupt -> driver -> DMA into kernel memory (~1-2 us, jitter)</text>
+
+  <!-- Kernel path -->
+  <rect x="60" y="140" width="360" height="90" rx="10" fill="#0b2942" stroke="#ffcb8b" stroke-width="2"/>
+  <text x="240" y="164" text-anchor="middle" fill="#ffcb8b" font-size="13" font-weight="bold">KERNEL PATH (default)</text>
+  <text x="240" y="188" text-anchor="middle" fill="#d6deeb" font-size="11">copy: NIC -> kernel buffer -> user buffer</text>
+  <text x="240" y="206" text-anchor="middle" fill="#d6deeb" font-size="11">one syscall per packet (recvfrom)</text>
+  <text x="240" y="224" text-anchor="middle" fill="#d6deeb" font-size="11">epoll wake + syscall + copy ~ 2-10 us</text>
+
+  <!-- mmap path -->
+  <rect x="480" y="140" width="360" height="90" rx="10" fill="#0b2942" stroke="#addb67" stroke-width="2"/>
+  <text x="660" y="164" text-anchor="middle" fill="#addb67" font-size="13" font-weight="bold">mmap ZERO-COPY</text>
+  <text x="660" y="188" text-anchor="middle" fill="#d6deeb" font-size="11">map a file/device into your address space:</text>
+  <text x="660" y="206" text-anchor="middle" fill="#d6deeb" font-size="11">no read() copy - the cache is the buffer</text>
+  <text x="660" y="224" text-anchor="middle" fill="#d6deeb" font-size="11">DMA writes YOUR pages directly</text>
+
+  <!-- io_uring path -->
+  <rect x="60" y="260" width="780" height="80" rx="10" fill="#01111f" stroke="#c792ea" stroke-width="2"/>
+  <text x="450" y="284" text-anchor="middle" fill="#c792ea" font-size="13" font-weight="bold">io_uring: ASYNC, BATCHED, ZERO-SYSCALL-PER-OP</text>
+  <text x="450" y="308" text-anchor="middle" fill="#d6deeb" font-size="11">submit a BATCH of ops into SQ (shared ring); kernel drains; completions land in CQ</text>
+  <text x="450" y="326" text-anchor="middle" fill="#d6deeb" font-size="11">one enter() for many ops - syscalls amortized away; zero-copy with registered buffers</text>
+
+  <!-- Kernel bypass -->
+  <rect x="60" y="370" width="780" height="80" rx="10" fill="#01111f" stroke="#f78c6c" stroke-width="2"/>
+  <text x="450" y="394" text-anchor="middle" fill="#f78c6c" font-size="13" font-weight="bold">KERNEL BYPASS (Solarflare onload / DPDK / NVIDIA DOCA)</text>
+  <text x="450" y="418" text-anchor="middle" fill="#d6deeb" font-size="11">NIC DMA's straight into YOUR ring buffers; userspace polls the doorbell</text>
+  <text x="450" y="436" text-anchor="middle" fill="#d6deeb" font-size="11">zero syscalls, zero copies - microsecond -> sub-microsecond; CPU pinned to the NIC's core</text>
+
+  <!-- Bottom timeline -->
+  <text x="60" y="470" fill="#637777" font-size="11">latency ladder: kernel+epoll ~5-15 us | mmap ~1-3 us | io_uring ~1-5 us | kernel bypass ~0.5-2 us (machine dependent)</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" font-family="'JetBrains Mono','Fira Code','SF Mono',Menlo,Consolas,monospace">
+  <!-- Night Owl background panel -->
+  <rect x="0" y="0" width="900" height="480" rx="12" fill="#011627" stroke="#1d3b53" stroke-width="2"/>
+  <text x="450" y="40" text-anchor="middle" fill="#82aaff" font-size="16" font-weight="bold" letter-spacing="1">THE SEQLOCK: OPTIMISTIC READS, NO READER LOCKS</text>
+
+  <!-- Writer panel -->
+  <rect x="60" y="80" width="360" height="180" rx="10" fill="#01111f" stroke="#ffcb8b" stroke-width="2"/>
+  <text x="240" y="104" text-anchor="middle" fill="#ffcb8b" font-size="13" font-weight="bold">WRITER (rare, but must be exclusive)</text>
+  <text x="240" y="132" text-anchor="middle" fill="#d6deeb" font-size="12">seq_.fetch_add(1, acq_rel); // odd = writing</text>
+  <text x="240" y="152" text-anchor="middle" fill="#d6deeb" font-size="12">data = new_value;           // plain write</text>
+  <text x="240" y="172" text-anchor="middle" fill="#d6deeb" font-size="12">seq_.fetch_add(1, release); // even = done</text>
+  <text x="240" y="206" text-anchor="middle" fill="#637777" font-size="11">two writers? guard with a mutex or</text>
+  <text x="240" y="224" text-anchor="middle" fill="#637777" font-size="11">make the whole update a CAS (Ch. 8)</text>
+
+  <!-- Reader panel -->
+  <rect x="480" y="80" width="360" height="180" rx="10" fill="#01111f" stroke="#7fdbca" stroke-width="2"/>
+  <text x="660" y="104" text-anchor="middle" fill="#7fdbca" font-size="13" font-weight="bold">READER (many, lock-free, optimistic)</text>
+  <text x="660" y="132" text-anchor="middle" fill="#d6deeb" font-size="12">do {</text>
+  <text x="660" y="152" text-anchor="middle" fill="#d6deeb" font-size="12">  s1 = seq_.load(acquire);</text>
+  <text x="660" y="172" text-anchor="middle" fill="#d6deeb" font-size="12">  copy = data;             // plain read</text>
+  <text x="660" y="192" text-anchor="middle" fill="#d6deeb" font-size="12">  s2 = seq_.load(acquire);</text>
+  <text x="660" y="212" text-anchor="middle" fill="#d6deeb" font-size="12">} while (s1 != s2 || s1 &amp; 1); // retry</text>
+  <text x="660" y="246" text-anchor="middle" fill="#637777" font-size="11">no lock taken: readers never block</text>
+  <text x="660" y="264" text-anchor="middle" fill="#637777" font-size="11">each other or the writer</text>
+
+  <!-- Bottom -->
+  <rect x="60" y="290" width="780" height="70" rx="10" fill="#0b2942" stroke="#addb67" stroke-width="2"/>
+  <text x="450" y="314" text-anchor="middle" fill="#addb67" font-size="13" font-weight="bold">WHEN TO USE IT</text>
+  <text x="450" y="338" text-anchor="middle" fill="#d6deeb" font-size="12">market snapshots, config tables, clocks: many readers, rare writers, copyable data</text>
+  <text x="450" y="356" text-anchor="middle" fill="#d6deeb" font-size="12">readers may see a STALE but CONSISTENT copy - never a torn one</text>
+
+  <!-- MPMC note -->
+  <rect x="60" y="380" width="780" height="80" rx="10" fill="#01111f" stroke="#c792ea" stroke-width="2"/>
+  <text x="450" y="404" text-anchor="middle" fill="#c792ea" font-size="13" font-weight="bold">MPMC: MANY TO MANY</text>
+  <text x="450" y="428" text-anchor="middle" fill="#d6deeb" font-size="12">SPSC's single-writer trick breaks: indices now race. Fix: CAS the index claim</text>
+  <text x="450" y="446" text-anchor="middle" fill="#d6deeb" font-size="12">(compare_exchange to reserve a slot), or ticket locks - each thread CASes</text>
+  <text x="450" y="462" text-anchor="middle" fill="#d6deeb" font-size="12">a counter and gets a unique slot; only the slot write itself is "private".</text>
+</svg>

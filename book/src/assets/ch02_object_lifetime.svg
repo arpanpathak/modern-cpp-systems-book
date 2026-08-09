@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" font-family="'JetBrains Mono','Fira Code','SF Mono',Menlo,Consolas,monospace">
+  <!-- Night Owl background panel -->
+  <rect x="0" y="0" width="900" height="440" rx="12" fill="#011627" stroke="#1d3b53" stroke-width="2"/>
+  <text x="450" y="40" text-anchor="middle" fill="#82aaff" font-size="16" font-weight="bold" letter-spacing="1">OBJECT LIFETIME &amp; STORAGE DURATION</text>
+
+  <!-- Timeline axis -->
+  <line x1="80" y1="330" x2="840" y2="330" stroke="#637777" stroke-width="2" marker-end="url(#arrowR)"/>
+  <text x="850" y="335" fill="#637777" font-size="12">time</text>
+
+  <!-- Automatic storage object -->
+  <text x="100" y="70" fill="#addb67" font-size="13" font-weight="bold">AUTOMATIC (local)</text>
+  <rect x="100" y="86" width="60" height="150" rx="6" fill="#0b2942" stroke="#addb67" stroke-width="1.5"/>
+  <text x="130" y="165" text-anchor="middle" fill="#addb67" font-size="11">scope</text>
+  <text x="130" y="180" text-anchor="middle" fill="#d6deeb" font-size="11">begin</text>
+
+  <rect x="170" y="86" width="230" height="150" rx="6" fill="#01111f" stroke="#7fdbca" stroke-width="2"/>
+  <text x="285" y="112" text-anchor="middle" fill="#7fdbca" font-size="11">ctor runs: object alive</text>
+  <text x="285" y="130" text-anchor="middle" fill="#d6deeb" font-size="11">void f() {</text>
+  <text x="285" y="148" text-anchor="middle" fill="#d6deeb" font-size="11">  Buffer b(1024);   // alive</text>
+  <text x="285" y="166" text-anchor="middle" fill="#d6deeb" font-size="11">  use(b);</text>
+  <text x="285" y="184" text-anchor="middle" fill="#d6deeb" font-size="11">}  // dtor runs: alive</text>
+  <text x="285" y="202" text-anchor="middle" fill="#d6deeb" font-size="11">   // guaranteed by scope</text>
+
+  <rect x="410" y="86" width="60" height="150" rx="6" fill="#0b2942" stroke="#addb67" stroke-width="1.5"/>
+  <text x="440" y="165" text-anchor="middle" fill="#addb67" font-size="11">scope</text>
+  <text x="440" y="180" text-anchor="middle" fill="#addb67" font-size="11">end</text>
+
+  <!-- Dynamic storage object -->
+  <text x="100" y="270" fill="#f78c6c" font-size="13" font-weight="bold">DYNAMIC (heap)</text>
+  <rect x="100" y="286" width="60" height="26" rx="6" fill="#0b2942" stroke="#f78c6c" stroke-width="1.5"/>
+  <text x="130" y="303" text-anchor="middle" fill="#f78c6c" font-size="11">new</text>
+  <rect x="170" y="286" width="300" height="26" rx="6" fill="#01111f" stroke="#7fdbca" stroke-width="2"/>
+  <text x="320" y="303" text-anchor="middle" fill="#7fdbca" font-size="11">alive: from new until delete - controlled by the programmer</text>
+  <rect x="480" y="286" width="60" height="26" rx="6" fill="#0b2942" stroke="#f78c6c" stroke-width="1.5"/>
+  <text x="510" y="303" text-anchor="middle" fill="#f78c6c" font-size="11">delete</text>
+  <text x="620" y="303" fill="#637777" font-size="11">forgot delete = leak;  double delete = UB</text>
+
+  <!-- Static storage -->
+  <text x="100" y="360" fill="#c792ea" font-size="13" font-weight="bold">STATIC (global)</text>
+  <rect x="100" y="376" width="460" height="26" rx="6" fill="#01111f" stroke="#c792ea" stroke-width="2"/>
+  <text x="330" y="393" text-anchor="middle" fill="#c792ea" font-size="11">alive from program start to program exit - one object, initialized once</text>
+
+  <!-- Right panel: lifetime rules -->
+  <rect x="620" y="70" width="250" height="230" rx="10" fill="#0b2942" stroke="#82aaff" stroke-width="2"/>
+  <text x="745" y="96" text-anchor="middle" fill="#82aaff" font-size="13" font-weight="bold">LIFETIME RULES</text>
+  <text x="745" y="124" text-anchor="middle" fill="#d6deeb" font-size="11">begin: storage + init complete</text>
+  <text x="745" y="144" text-anchor="middle" fill="#d6deeb" font-size="11">end:   dtor runs, storage</text>
+  <text x="745" y="162" text-anchor="middle" fill="#d6deeb" font-size="11">       released or reused</text>
+  <line x1="650" y1="178" x2="840" y2="178" stroke="#1d3b53" stroke-width="1.5"/>
+  <text x="745" y="200" text-anchor="middle" fill="#f78c6c" font-size="11">use outside lifetime = UB</text>
+  <text x="745" y="220" text-anchor="middle" fill="#f78c6c" font-size="11">(dangling ptr, use-after-free)</text>
+  <line x1="650" y1="234" x2="840" y2="234" stroke="#1d3b53" stroke-width="1.5"/>
+  <text x="745" y="256" text-anchor="middle" fill="#addb67" font-size="11">RAII: dtor is automatic -</text>
+  <text x="745" y="274" text-anchor="middle" fill="#addb67" font-size="11">lifetime ends, resource freed</text>
+
+  <defs>
+    <marker id="arrowR" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#637777"/>
+    </marker>
+  </defs>
+</svg>

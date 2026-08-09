@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" font-family="'JetBrains Mono','Fira Code','SF Mono',Menlo,Consolas,monospace">
+  <!-- Night Owl background panel -->
+  <rect x="0" y="0" width="900" height="480" rx="12" fill="#011627" stroke="#1d3b53" stroke-width="2"/>
+  <text x="450" y="40" text-anchor="middle" fill="#82aaff" font-size="16" font-weight="bold" letter-spacing="1">THE INTERVIEW: MENTAL MODELS, NOT MEMORIZED ANSWERS</text>
+
+  <!-- Four quadrants -->
+  <rect x="60" y="70" width="370" height="130" rx="10" fill="#01111f" stroke="#7fdbca" stroke-width="2"/>
+  <text x="245" y="96" text-anchor="middle" fill="#7fdbca" font-size="13" font-weight="bold">1. THE MEMORY MODEL</text>
+  <text x="245" y="124" text-anchor="middle" fill="#d6deeb" font-size="11">every shared location: name its writers,</text>
+  <text x="245" y="142" text-anchor="middle" fill="#d6deeb" font-size="11">name the HB edge, then write the code</text>
+  <text x="245" y="160" text-anchor="middle" fill="#d6deeb" font-size="11">"why atomic on ARM is slower than x86"</text>
+  <text x="245" y="178" text-anchor="middle" fill="#d6deeb" font-size="11">-> memory model, not trivia</text>
+
+  <rect x="470" y="70" width="370" height="130" rx="10" fill="#01111f" stroke="#addb67" stroke-width="2"/>
+  <text x="655" y="96" text-anchor="middle" fill="#addb67" font-size="13" font-weight="bold">2. THE LATENCY LADDER</text>
+  <text x="655" y="124" text-anchor="middle" fill="#d6deeb" font-size="11">L1 ~1 ns | L2 ~5 ns | L3 ~25 ns | DRAM ~100 ns</text>
+  <text x="655" y="142" text-anchor="middle" fill="#d6deeb" font-size="11">syscall ~1 us | lock contention ~1-5 us</text>
+  <text x="655" y="160" text-anchor="middle" fill="#d6deeb" font-size="11">malloc ~100 ns | CAS ~3 ns | memcpy 10 GB/s</text>
+  <text x="655" y="178" text-anchor="middle" fill="#d6deeb" font-size="11">orders of magnitude: the model, not the list</text>
+
+  <rect x="60" y="220" width="370" height="130" rx="10" fill="#01111f" stroke="#ffcb8b" stroke-width="2"/>
+  <text x="245" y="246" text-anchor="middle" fill="#ffcb8b" font-size="13" font-weight="bold">3. THE OWNERSHIP MODEL</text>
+  <text x="245" y="274" text-anchor="middle" fill="#d6deeb" font-size="11">who owns this? who frees it? when?</text>
+  <text x="245" y="292" text-anchor="middle" fill="#d6deeb" font-size="11">signature = contract (Ch. 3-4):</text>
+  <text x="245" y="310" text-anchor="middle" fill="#d6deeb" font-size="11">const T&amp; = borrow | unique_ptr = own</text>
+  <text x="245" y="328" text-anchor="middle" fill="#d6deeb" font-size="11">"what happens if we pass by value?"</text>
+
+  <rect x="470" y="220" width="370" height="130" rx="10" fill="#01111f" stroke="#c792ea" stroke-width="2"/>
+  <text x="655" y="246" text-anchor="middle" fill="#c792ea" font-size="13" font-weight="bold">4. THE SYSTEMS LOOP</text>
+  <text x="655" y="274" text-anchor="middle" fill="#d6deeb" font-size="11">hypothesis -> measure -> fix -> re-measure</text>
+  <text x="655" y="292" text-anchor="middle" fill="#d6deeb" font-size="11">sanitizers first, profilers second,</text>
+  <text x="655" y="310" text-anchor="middle" fill="#d6deeb" font-size="11">intuition last (Ch. 1, 10, 14)</text>
+  <text x="655" y="328" text-anchor="middle" fill="#d6deeb" font-size="11">"how do you debug a 2x slowdown?"</text>
+
+  <!-- Bottom strip -->
+  <rect x="60" y="380" width="780" height="84" rx="10" fill="#0b2942" stroke="#f78c6c" stroke-width="2"/>
+  <text x="450" y="404" text-anchor="middle" fill="#f78c6c" font-size="13" font-weight="bold">THE ANSWER FRAMEWORK: WHAT / WHY / TRADEOFF</text>
+  <text x="450" y="428" text-anchor="middle" fill="#d6deeb" font-size="11">what does it do? - why is it designed this way? - what does it cost, and when does it lose?</text>
+  <text x="450" y="448" text-anchor="middle" fill="#d6deeb" font-size="11">say the tradeoff BEFORE being asked - that is what signals "systems thinking"</text>
+</svg>

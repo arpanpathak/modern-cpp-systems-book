@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 490" font-family="'JetBrains Mono','Fira Code','SF Mono',Menlo,Consolas,monospace">
+  <!-- Night Owl background panel -->
+  <rect x="0" y="0" width="900" height="490" rx="12" fill="#011627" stroke="#1d3b53" stroke-width="2"/>
+  <text x="450" y="40" text-anchor="middle" fill="#82aaff" font-size="16" font-weight="bold" letter-spacing="1">THE LOCK-FREE ORDER BOOK: THE CAPSTONE</text>
+
+  <!-- Feed -->
+  <rect x="60" y="70" width="250" height="90" rx="10" fill="#01111f" stroke="#7fdbca" stroke-width="2"/>
+  <text x="185" y="94" text-anchor="middle" fill="#7fdbca" font-size="13" font-weight="bold">MARKET DATA FEED</text>
+  <text x="185" y="118" text-anchor="middle" fill="#d6deeb" font-size="11">producer thread</text>
+  <text x="185" y="136" text-anchor="middle" fill="#d6deeb" font-size="11">SPSC ring (Ch. 9)</text>
+
+  <line x1="310" y1="115" x2="380" y2="115" stroke="#7fdbca" stroke-width="2.5" marker-end="url(#arrowC2)"/>
+  <text x="345" y="105" text-anchor="middle" fill="#7fdbca" font-size="11">orders</text>
+
+  <!-- Book -->
+  <rect x="390" y="70" width="450" height="210" rx="10" fill="#0b2942" stroke="#82aaff" stroke-width="2"/>
+  <text x="615" y="94" text-anchor="middle" fill="#82aaff" font-size="13" font-weight="bold">ORDER BOOK (single matching thread)</text>
+
+  <!-- Ladder -->
+  <text x="420" y="122" fill="#addb67" font-size="12" font-weight="bold">PRICE LADDER (fixed array, price-indexed)</text>
+  <rect x="420" y="132" width="60" height="30" rx="5" fill="#01111f" stroke="#addb67" stroke-width="1.5"/>
+  <text x="450" y="152" text-anchor="middle" fill="#addb67" font-size="10">best</text>
+  <rect x="486" y="132" width="60" height="30" rx="5" fill="#01111f" stroke="#1d3b53" stroke-width="1.5"/>
+  <text x="516" y="152" text-anchor="middle" fill="#637777" font-size="10">...</text>
+  <rect x="552" y="132" width="60" height="30" rx="5" fill="#01111f" stroke="#1d3b53" stroke-width="1.5"/>
+  <text x="582" y="152" text-anchor="middle" fill="#637777" font-size="10">...</text>
+  <rect x="618" y="132" width="60" height="30" rx="5" fill="#01111f" stroke="#addb67" stroke-width="1.5"/>
+  <text x="648" y="152" text-anchor="middle" fill="#addb67" font-size="10">best</text>
+  <rect x="684" y="132" width="60" height="30" rx="5" fill="#01111f" stroke="#1d3b53" stroke-width="1.5"/>
+  <text x="714" y="152" text-anchor="middle" fill="#637777" font-size="10">...</text>
+  <text x="420" y="182" fill="#d6deeb" font-size="11">each level = FIFO of orders (price-time priority)</text>
+
+  <!-- Pool + id table -->
+  <rect x="420" y="196" width="200" height="66" rx="8" fill="#01111f" stroke="#c792ea" stroke-width="1.5"/>
+  <text x="520" y="218" text-anchor="middle" fill="#c792ea" font-size="11" font-weight="bold">ORDER POOL (Ch. 11)</text>
+  <text x="520" y="238" text-anchor="middle" fill="#d6deeb" font-size="10">preallocated slots, free list</text>
+  <text x="520" y="254" text-anchor="middle" fill="#d6deeb" font-size="10">no malloc, no ABA</text>
+
+  <rect x="636" y="196" width="186" height="66" rx="8" fill="#01111f" stroke="#ffcb8b" stroke-width="1.5"/>
+  <text x="729" y="218" text-anchor="middle" fill="#ffcb8b" font-size="11" font-weight="bold">id -&gt; slot TABLE</text>
+  <text x="729" y="238" text-anchor="middle" fill="#d6deeb" font-size="10">open addressing, fixed size</text>
+  <text x="729" y="254" text-anchor="middle" fill="#d6deeb" font-size="10">O(1) cancel, no allocation</text>
+
+  <!-- Trades out -->
+  <line x1="615" y1="280" x2="615" y2="330" stroke="#addb67" stroke-width="2.5" marker-end="url(#arrowC2)"/>
+  <rect x="500" y="336" width="340" height="60" rx="10" fill="#01111f" stroke="#addb67" stroke-width="2"/>
+  <text x="670" y="360" text-anchor="middle" fill="#addb67" font-size="12" font-weight="bold">TRADES (price-time priority, FIFO)</text>
+  <text x="670" y="380" text-anchor="middle" fill="#d6deeb" font-size="11">trades recorded in a preallocated buffer - same discipline as the book</text>
+
+  <!-- Bottom -->
+  <rect x="60" y="420" width="780" height="52" rx="10" fill="#01111f" stroke="#c792ea" stroke-width="2"/>
+  <text x="450" y="442" text-anchor="middle" fill="#c792ea" font-size="12" font-weight="bold">THE STACK: SPSC feed (Ch.9) + pool (Ch.11) + SoA layout (Ch.10) + bench harness (Ch.15)</text>
+  <text x="450" y="460" text-anchor="middle" fill="#d6deeb" font-size="11">single matching thread = no locks on the hot path - the HFT design</text>
+
+  <defs>
+    <marker id="arrowC2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#82aaff"/>
+    </marker>
+  </defs>
+</svg>

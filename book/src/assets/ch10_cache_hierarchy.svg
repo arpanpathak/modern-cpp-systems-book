@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="'JetBrains Mono','Fira Code','SF Mono',Menlo,Consolas,monospace">
+  <!-- Night Owl background panel -->
+  <rect x="0" y="0" width="900" height="500" rx="12" fill="#011627" stroke="#1d3b53" stroke-width="2"/>
+  <text x="450" y="40" text-anchor="middle" fill="#82aaff" font-size="16" font-weight="bold" letter-spacing="1">THE CACHE HIERARCHY: LATENCY IS THE PRODUCT</text>
+
+  <!-- Cache levels (stacked 3D-ish) -->
+  <rect x="90" y="80" width="300" height="52" rx="8" fill="#0b2942" stroke="#addb67" stroke-width="2"/>
+  <text x="240" y="102" text-anchor="middle" fill="#addb67" font-size="13" font-weight="bold">L1: 32-64 KB/core</text>
+  <text x="240" y="120" text-anchor="middle" fill="#d6deeb" font-size="11">~1 ns  |  4 cycles  |  per-core, split I/D</text>
+
+  <rect x="90" y="140" width="300" height="52" rx="8" fill="#0b2942" stroke="#addb67" stroke-width="2"/>
+  <text x="240" y="162" text-anchor="middle" fill="#addb67" font-size="13" font-weight="bold">L2: 0.5-2 MB/core</text>
+  <text x="240" y="180" text-anchor="middle" fill="#d6deeb" font-size="11">~4-8 ns  |  ~14 cycles  |  per-core</text>
+
+  <rect x="90" y="200" width="300" height="52" rx="8" fill="#0b2942" stroke="#ffcb8b" stroke-width="2"/>
+  <text x="240" y="222" text-anchor="middle" fill="#ffcb8b" font-size="13" font-weight="bold">L3: 16-64 MB (shared)</text>
+  <text x="240" y="240" text-anchor="middle" fill="#d6deeb" font-size="11">~15-40 ns  |  ~40-100 cycles  |  chip-wide</text>
+
+  <rect x="90" y="260" width="300" height="52" rx="8" fill="#0b2942" stroke="#f78c6c" stroke-width="2"/>
+  <text x="240" y="282" text-anchor="middle" fill="#f78c6c" font-size="13" font-weight="bold">DRAM</text>
+  <text x="240" y="300" text-anchor="middle" fill="#d6deeb" font-size="11">~60-100 ns  |  ~300+ cycles  |  all cores</text>
+
+  <!-- Arrow -->
+  <line x1="420" y1="180" x2="480" y2="180" stroke="#82aaff" stroke-width="2.5" marker-end="url(#arrowP)"/>
+  <text x="450" y="168" text-anchor="middle" fill="#82aaff" font-size="11">access</text>
+
+  <!-- 64-byte line -->
+  <rect x="500" y="90" width="340" height="90" rx="10" fill="#01111f" stroke="#7fdbca" stroke-width="2"/>
+  <text x="670" y="114" text-anchor="middle" fill="#7fdbca" font-size="13" font-weight="bold">THE CACHE LINE: 64 BYTES</text>
+  <text x="670" y="138" text-anchor="middle" fill="#d6deeb" font-size="11">the unit of transfer: touch 1 byte,</text>
+  <text x="670" y="156" text-anchor="middle" fill="#d6deeb" font-size="11">you load/store the whole 64</text>
+  <text x="670" y="174" text-anchor="middle" fill="#d6deeb" font-size="11">-> locality is the ONLY lever</text>
+
+  <!-- False sharing -->
+  <rect x="500" y="200" width="340" height="110" rx="10" fill="#01111f" stroke="#f78c6c" stroke-width="2"/>
+  <text x="670" y="224" text-anchor="middle" fill="#f78c6c" font-size="13" font-weight="bold">FALSE SHARING</text>
+  <text x="670" y="248" text-anchor="middle" fill="#d6deeb" font-size="11">int a;   // core 0 writes</text>
+  <text x="670" y="266" text-anchor="middle" fill="#d6deeb" font-size="11">int b;   // core 1 writes</text>
+  <text x="670" y="284" text-anchor="middle" fill="#d6deeb" font-size="11">same line: every write invalidates</text>
+  <text x="670" y="302" text-anchor="middle" fill="#d6deeb" font-size="11">the other core's copy - cache ping-pong</text>
+
+  <!-- SoA vs AoS -->
+  <rect x="500" y="330" width="340" height="120" rx="10" fill="#01111f" stroke="#c792ea" stroke-width="2"/>
+  <text x="670" y="354" text-anchor="middle" fill="#c792ea" font-size="13" font-weight="bold">AoS vs SoA (data-oriented)</text>
+  <text x="670" y="378" text-anchor="middle" fill="#d6deeb" font-size="11">AoS: x y x y x y - one field touches</text>
+  <text x="670" y="396" text-anchor="middle" fill="#d6deeb" font-size="11">all lines; SoA: xxx yyy - fields are</text>
+  <text x="670" y="414" text-anchor="middle" fill="#d6deeb" font-size="11">contiguous, prefetch-friendly (Ch. 16)</text>
+  <text x="670" y="440" text-anchor="middle" fill="#637777" font-size="11">rule: access PATTERN should match memory LAYOUT</text>
+
+  <defs>
+    <marker id="arrowP" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#82aaff"/>
+    </marker>
+  </defs>
+</svg>

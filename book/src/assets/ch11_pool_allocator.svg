@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="'JetBrains Mono','Fira Code','SF Mono',Menlo,Consolas,monospace">
+  <!-- Night Owl background panel -->
+  <rect x="0" y="0" width="900" height="470" rx="12" fill="#011627" stroke="#1d3b53" stroke-width="2"/>
+  <text x="450" y="40" text-anchor="middle" fill="#82aaff" font-size="16" font-weight="bold" letter-spacing="1">THE POOL ALLOCATOR: NO MALLOC IN THE HOT PATH</text>
+
+  <!-- malloc cost -->
+  <rect x="60" y="70" width="360" height="80" rx="10" fill="#01111f" stroke="#f78c6c" stroke-width="2"/>
+  <text x="240" y="96" text-anchor="middle" fill="#f78c6c" font-size="13" font-weight="bold">WHY malloc() IS BANNED IN THE HOT PATH</text>
+  <text x="240" y="120" text-anchor="middle" fill="#d6deeb" font-size="11">global heap lock + free-list traversal</text>
+  <text x="240" y="138" text-anchor="middle" fill="#d6deeb" font-size="11">~50-200 ns, unpredictable, cache-hostile</text>
+
+  <!-- Pool anatomy -->
+  <rect x="480" y="70" width="360" height="80" rx="10" fill="#01111f" stroke="#addb67" stroke-width="2"/>
+  <text x="660" y="96" text-anchor="middle" fill="#addb67" font-size="13" font-weight="bold">THE POOL: ONE BIG PREALLOCATION</text>
+  <text x="660" y="120" text-anchor="middle" fill="#d6deeb" font-size="11">allocate ONCE (arena), carve fixed-size</text>
+  <text x="660" y="138" text-anchor="middle" fill="#d6deeb" font-size="11">slots; "free" = push index to a stack</text>
+
+  <!-- Arena -->
+  <rect x="60" y="190" width="780" height="60" rx="8" fill="#0b2942" stroke="#82aaff" stroke-width="2"/>
+  <text x="450" y="214" text-anchor="middle" fill="#82aaff" font-size="13" font-weight="bold">ONE ARENA ALLOCATION (e.g. 64 MB, mmap'ed once at startup)</text>
+  <text x="450" y="236" text-anchor="middle" fill="#d6deeb" font-size="11">slots: | 0 | 1 | 2 | 3 | ... | N-1 |   each slot = sizeof(T), aligned</text>
+
+  <!-- Slots grid -->
+  <rect x="100" y="270" width="80" height="44" rx="6" fill="#7fdbca" stroke="#7fdbca" stroke-width="1.5"/>
+  <text x="140" y="297" text-anchor="middle" fill="#7fdbca" font-size="11">in use</text>
+  <rect x="200" y="270" width="80" height="44" rx="6" fill="#ffcb8b" stroke="#ffcb8b" stroke-width="1.5"/>
+  <text x="240" y="297" text-anchor="middle" fill="#ffcb8b" font-size="11">free</text>
+  <rect x="300" y="270" width="80" height="44" rx="6" fill="#7fdbca" stroke="#7fdbca" stroke-width="1.5"/>
+  <text x="340" y="297" text-anchor="middle" fill="#7fdbca" font-size="11">in use</text>
+  <rect x="400" y="270" width="80" height="44" rx="6" fill="#ffcb8b" stroke="#ffcb8b" stroke-width="1.5"/>
+  <text x="440" y="297" text-anchor="middle" fill="#ffcb8b" font-size="11">free</text>
+  <rect x="500" y="270" width="80" height="44" rx="6" fill="#7fdbca" stroke="#7fdbca" stroke-width="1.5"/>
+  <text x="540" y="297" text-anchor="middle" fill="#7fdbca" font-size="11">in use</text>
+  <rect x="600" y="270" width="80" height="44" rx="6" fill="#ffcb8b" stroke="#ffcb8b" stroke-width="1.5"/>
+  <text x="640" y="297" text-anchor="middle" fill="#ffcb8b" font-size="11">free</text>
+
+  <!-- Free list -->
+  <rect x="100" y="344" width="300" height="60" rx="8" fill="#01111f" stroke="#ffcb8b" stroke-width="2"/>
+  <text x="250" y="368" text-anchor="middle" fill="#ffcb8b" font-size="12" font-weight="bold">free list (a stack of indices)</text>
+  <text x="250" y="388" text-anchor="middle" fill="#d6deeb" font-size="11">push/pop = O(1), LIFO, cache-friendly</text>
+
+  <!-- Lifetime -->
+  <rect x="440" y="344" width="400" height="60" rx="8" fill="#01111f" stroke="#c792ea" stroke-width="2"/>
+  <text x="640" y="368" text-anchor="middle" fill="#c792ea" font-size="12" font-weight="bold">lifetime = the whole process (RAII dtor frees the arena)</text>
+  <text x="640" y="388" text-anchor="middle" fill="#d6deeb" font-size="11">no per-object free() -> no ABA, no fragmentation (Ch. 9)</text>
+
+  <!-- Bottom -->
+  <rect x="60" y="420" width="780" height="40" rx="8" fill="#0b2942" stroke="#addb67" stroke-width="2"/>
+  <text x="450" y="444" text-anchor="middle" fill="#addb67" font-size="12">+ NUMA: bind each thread's pool to its socket. + Huge pages: 2 MB pages cut TLB misses (Ch. 11)</text>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" font-family="'JetBrains Mono','Fira Code','SF Mono',Menlo,Consolas,monospace">
+  <!-- Night Owl background panel -->
+  <rect x="0" y="0" width="900" height="480" rx="12" fill="#011627" stroke="#1d3b53" stroke-width="2"/>
+  <text x="450" y="40" text-anchor="middle" fill="#82aaff" font-size="16" font-weight="bold" letter-spacing="1">CUDA GRAPHS: CAPTURE THE DAG, REPLAY WITHOUT THE LAUNCH TAX</text>
+
+  <!-- Problem -->
+  <rect x="60" y="70" width="360" height="80" rx="10" fill="#01111f" stroke="#f78c6c" stroke-width="2"/>
+  <text x="240" y="94" text-anchor="middle" fill="#f78c6c" font-size="13" font-weight="bold">THE PROBLEM: LAUNCH OVERHEAD</text>
+  <text x="240" y="118" text-anchor="middle" fill="#d6deeb" font-size="11">kernel = 2 us, launch = 5 us, 1000 ops</text>
+  <text x="240" y="136" text-anchor="middle" fill="#d6deeb" font-size="11">per-stream: each launch is a driver round-trip</text>
+
+  <!-- Solution -->
+  <rect x="480" y="70" width="360" height="80" rx="10" fill="#01111f" stroke="#addb67" stroke-width="2"/>
+  <text x="660" y="94" text-anchor="middle" fill="#addb67" font-size="13" font-weight="bold">THE FIX: CAPTURE ONCE, REPLAY MANY</text>
+  <text x="660" y="118" text-anchor="middle" fill="#d6deeb" font-size="11">record the whole sequence into a graph</text>
+  <text x="660" y="136" text-anchor="middle" fill="#d6deeb" font-size="11">cudaGraphLaunch = ONE operation</text>
+
+  <!-- Graph DAG -->
+  <rect x="60" y="180" width="780" height="130" rx="10" fill="#0b2942" stroke="#82aaff" stroke-width="2"/>
+  <text x="450" y="204" text-anchor="middle" fill="#82aaff" font-size="13" font-weight="bold">THE GRAPH (a DAG of kernels, copies, and event edges)</text>
+
+  <!-- Nodes -->
+  <rect x="90" y="230" width="90" height="48" rx="8" fill="#01111f" stroke="#7fdbca" stroke-width="2"/>
+  <text x="135" y="250" text-anchor="middle" fill="#7fdbca" font-size="11">decode</text>
+  <text x="135" y="266" text-anchor="middle" fill="#637777" font-size="10">kernel</text>
+
+  <rect x="210" y="230" width="90" height="48" rx="8" fill="#01111f" stroke="#ffcb8b" stroke-width="2"/>
+  <text x="255" y="250" text-anchor="middle" fill="#ffcb8b" font-size="11">H->D</text>
+  <text x="255" y="266" text-anchor="middle" fill="#637777" font-size="10">copy</text>
+
+  <rect x="330" y="230" width="90" height="48" rx="8" fill="#01111f" stroke="#addb67" stroke-width="2"/>
+  <text x="375" y="250" text-anchor="middle" fill="#addb67" font-size="11">filter</text>
+  <text x="375" y="266" text-anchor="middle" fill="#637777" font-size="10">kernel</text>
+
+  <rect x="450" y="230" width="90" height="48" rx="8" fill="#01111f" stroke="#c792ea" stroke-width="2"/>
+  <text x="495" y="250" text-anchor="middle" fill="#c792ea" font-size="11">reduce</text>
+  <text x="495" y="266" text-anchor="middle" fill="#637777" font-size="10">kernel</text>
+
+  <rect x="570" y="230" width="90" height="48" rx="8" fill="#01111f" stroke="#7fdbca" stroke-width="2"/>
+  <text x="615" y="250" text-anchor="middle" fill="#7fdbca" font-size="11">D->H</text>
+  <text x="615" y="266" text-anchor="middle" fill="#637777" font-size="10">copy</text>
+
+  <!-- Edges -->
+  <line x1="180" y1="254" x2="210" y2="254" stroke="#82aaff" stroke-width="2" marker-end="url(#arrowG)"/>
+  <line x1="300" y1="254" x2="330" y2="254" stroke="#82aaff" stroke-width="2" marker-end="url(#arrowG)"/>
+  <line x1="420" y1="254" x2="450" y2="254" stroke="#82aaff" stroke-width="2" marker-end="url(#arrowG)"/>
+  <line x1="540" y1="254" x2="570" y2="254" stroke="#82aaff" stroke-width="2" marker-end="url(#arrowG)"/>
+
+  <!-- Replay -->
+  <rect x="60" y="340" width="360" height="60" rx="10" fill="#01111f" stroke="#addb67" stroke-width="2"/>
+  <text x="240" y="364" text-anchor="middle" fill="#addb67" font-size="12" font-weight="bold">cudaGraphLaunch(graph, stream)</text>
+  <text x="240" y="384" text-anchor="middle" fill="#d6deeb" font-size="11">replay in ~1-2 us TOTAL, not per node</text>
+
+  <!-- NVTX -->
+  <rect x="480" y="340" width="360" height="60" rx="10" fill="#01111f" stroke="#ffcb8b" stroke-width="2"/>
+  <text x="660" y="364" text-anchor="middle" fill="#ffcb8b" font-size="12" font-weight="bold">NVTX: named ranges in the timeline</text>
+  <text x="660" y="384" text-anchor="middle" fill="#d6deeb" font-size="11">NvtxRange("decode") - visible in Nsight Systems</text>
+
+  <!-- Bottom -->
+  <rect x="60" y="420" width="780" height="44" rx="8" fill="#0b2942" stroke="#c792ea" stroke-width="2"/>
+  <text x="450" y="440" text-anchor="middle" fill="#c792ea" font-size="12">workflow: capture -> instantiate -> update params -> launch -> profile with Nsight</text>
+  <text x="450" y="456" text-anchor="middle" fill="#d6deeb" font-size="10">the graph is a DAG of the SAME happens-before edges as streams - one device-side scheduler decision</text>
+
+  <defs>
+    <marker id="arrowG" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#82aaff"/>
+    </marker>
+  </defs>
+</svg>
