@@ -1,56 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="'JetBrains Mono','Fira Code','SF Mono',Menlo,Consolas,monospace">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="'JetBrains Mono','Fira Code','SF Mono',Menlo,Consolas,monospace">
   <!-- Night Owl background panel -->
-  <rect x="0" y="0" width="900" height="470" rx="12" fill="#011627" stroke="#1d3b53" stroke-width="2"/>
-  <text x="450" y="40" text-anchor="middle" fill="#82aaff" font-size="16" font-weight="bold" letter-spacing="1">THE SPSC RING BUFFER: ONE PRODUCER, ONE CONSUMER, ZERO LOCKS</text>
+  <rect x="0" y="0" width="960" height="520" rx="12" fill="#011627" stroke="#1d3b53" stroke-width="2"/>
+  <text x="480" y="44" text-anchor="middle" fill="#82aaff" font-size="18" font-weight="bold" letter-spacing="1">THE SPSC RING BUFFER: ONE PRODUCER, ONE CONSUMER, ZERO LOCKS</text>
 
-  <!-- Ring -->
-  <rect x="130" y="100" width="640" height="90" rx="10" fill="#01111f" stroke="#82aaff" stroke-width="2"/>
-  <text x="450" y="126" text-anchor="middle" fill="#82aaff" font-size="12" font-weight="bold">FIXED RING BUFFER: T slots[CAPACITY] - preallocated, no malloc in the hot path</text>
+  <!-- ===== Ring ===== -->
+  <rect x="120" y="80" width="720" height="104" rx="10" fill="#01111f" stroke="#82aaff" stroke-width="2"/>
+  <text x="480" y="106" text-anchor="middle" fill="#82aaff" font-size="14" font-weight="bold">FIXED RING BUFFER: T slots[CAPACITY] — preallocated, no malloc in the hot path</text>
 
-  <!-- Slots -->
-  <rect x="150" y="140" width="52" height="34" rx="5" fill="#0b2942" stroke="#1d3b53" stroke-width="1.5"/>
-  <text x="176" y="162" text-anchor="middle" fill="#637777" font-size="10">0</text>
-  <rect x="208" y="140" width="52" height="34" rx="5" fill="#0b2942" stroke="#1d3b53" stroke-width="1.5"/>
-  <text x="234" y="162" text-anchor="middle" fill="#637777" font-size="10">1</text>
-  <rect x="266" y="140" width="52" height="34" rx="5" fill="#addb67" stroke="#addb67" stroke-width="1.5"/>
-  <text x="292" y="162" text-anchor="middle" fill="#addb67" font-size="10">2 full</text>
-  <rect x="324" y="140" width="52" height="34" rx="5" fill="#addb67" stroke="#addb67" stroke-width="1.5"/>
-  <text x="350" y="162" text-anchor="middle" fill="#addb67" font-size="10">3 full</text>
-  <rect x="382" y="140" width="52" height="34" rx="5" fill="#7fdbca" stroke="#7fdbca" stroke-width="1.5"/>
-  <text x="408" y="162" text-anchor="middle" fill="#7fdbca" font-size="10">4 rd</text>
-  <rect x="440" y="140" width="52" height="34" rx="5" fill="#ffcb8b" stroke="#ffcb8b" stroke-width="1.5"/>
-  <text x="466" y="162" text-anchor="middle" fill="#ffcb8b" font-size="10">5 wr</text>
-  <rect x="498" y="140" width="52" height="34" rx="5" fill="#0b2942" stroke="#1d3b53" stroke-width="1.5"/>
-  <text x="524" y="162" text-anchor="middle" fill="#637777" font-size="10">6</text>
-  <rect x="556" y="140" width="52" height="34" rx="5" fill="#0b2942" stroke="#1d3b53" stroke-width="1.5"/>
-  <text x="582" y="162" text-anchor="middle" fill="#637777" font-size="10">7</text>
-  <rect x="614" y="140" width="52" height="34" rx="5" fill="#0b2942" stroke="#1d3b53" stroke-width="1.5"/>
-  <text x="640" y="162" text-anchor="middle" fill="#637777" font-size="10">...</text>
-  <rect x="672" y="140" width="52" height="34" rx="5" fill="#0b2942" stroke="#1d3b53" stroke-width="1.5"/>
-  <text x="698" y="162" text-anchor="middle" fill="#637777" font-size="10">N-1</text>
+  <!-- slots -->
+  <rect x="140" y="128" width="62" height="40" rx="5" fill="#0b2942" stroke="#1d3b53" stroke-width="1.5"/>
+  <text x="171" y="153" text-anchor="middle" fill="#637777" font-size="12">0</text>
+  <rect x="208" y="128" width="62" height="40" rx="5" fill="#0b2942" stroke="#1d3b53" stroke-width="1.5"/>
+  <text x="239" y="153" text-anchor="middle" fill="#637777" font-size="12">1</text>
+  <rect x="276" y="128" width="62" height="40" rx="5" fill="#addb67" stroke="#addb67" stroke-width="1.5"/>
+  <text x="307" y="153" text-anchor="middle" fill="#addb67" font-size="12">2 full</text>
+  <rect x="344" y="128" width="62" height="40" rx="5" fill="#addb67" stroke="#addb67" stroke-width="1.5"/>
+  <text x="375" y="153" text-anchor="middle" fill="#addb67" font-size="12">3 full</text>
+  <rect x="412" y="128" width="62" height="40" rx="5" fill="#7fdbca" stroke="#7fdbca" stroke-width="1.5"/>
+  <text x="443" y="153" text-anchor="middle" fill="#7fdbca" font-size="12">4 rd</text>
+  <rect x="480" y="128" width="62" height="40" rx="5" fill="#ffcb8b" stroke="#ffcb8b" stroke-width="1.5"/>
+  <text x="511" y="153" text-anchor="middle" fill="#ffcb8b" font-size="12">5 wr</text>
+  <rect x="548" y="128" width="62" height="40" rx="5" fill="#0b2942" stroke="#1d3b53" stroke-width="1.5"/>
+  <text x="579" y="153" text-anchor="middle" fill="#637777" font-size="12">6</text>
+  <rect x="616" y="128" width="62" height="40" rx="5" fill="#0b2942" stroke="#1d3b53" stroke-width="1.5"/>
+  <text x="647" y="153" text-anchor="middle" fill="#637777" font-size="12">7</text>
+  <rect x="684" y="128" width="62" height="40" rx="5" fill="#0b2942" stroke="#1d3b53" stroke-width="1.5"/>
+  <text x="715" y="153" text-anchor="middle" fill="#637777" font-size="12">...</text>
+  <rect x="752" y="128" width="62" height="40" rx="5" fill="#0b2942" stroke="#1d3b53" stroke-width="1.5"/>
+  <text x="783" y="153" text-anchor="middle" fill="#637777" font-size="12">N-1</text>
 
-  <!-- Producer -->
-  <rect x="60" y="240" width="300" height="80" rx="10" fill="#01111f" stroke="#ffcb8b" stroke-width="2"/>
-  <text x="210" y="266" text-anchor="middle" fill="#ffcb8b" font-size="13" font-weight="bold">PRODUCER (1 thread only)</text>
-  <text x="210" y="292" text-anchor="middle" fill="#d6deeb" font-size="11">write_ptr_++ (relaxed)</text>
-  <text x="210" y="308" text-anchor="middle" fill="#d6deeb" font-size="11">writes slot, then release-store</text>
-  <line x1="360" y1="280" x2="450" y2="280" stroke="#ffcb8b" stroke-width="2.5" marker-end="url(#arrowY)"/>
-  <text x="405" y="268" text-anchor="middle" fill="#ffcb8b" font-size="11">push</text>
+  <!-- ===== Producer ===== -->
+  <rect x="60" y="224" width="340" height="100" rx="10" fill="#01111f" stroke="#ffcb8b" stroke-width="2"/>
+  <text x="230" y="252" text-anchor="middle" fill="#ffcb8b" font-size="15" font-weight="bold">PRODUCER (1 thread only)</text>
+  <text x="230" y="284" text-anchor="middle" fill="#d6deeb" font-size="14">writes the slot, then</text>
+  <text x="230" y="308" text-anchor="middle" fill="#d6deeb" font-size="14">release-stores the index</text>
+  <line x1="400" y1="274" x2="480" y2="274" stroke="#ffcb8b" stroke-width="2.5" marker-end="url(#arrowY)"/>
+  <text x="440" y="260" text-anchor="middle" fill="#ffcb8b" font-size="13">push</text>
 
-  <!-- Consumer -->
-  <rect x="540" y="240" width="300" height="80" rx="10" fill="#01111f" stroke="#7fdbca" stroke-width="2"/>
-  <text x="690" y="266" text-anchor="middle" fill="#7fdbca" font-size="13" font-weight="bold">CONSUMER (1 thread only)</text>
-  <text x="690" y="292" text-anchor="middle" fill="#d6deeb" font-size="11">acquire-load, then reads slot</text>
-  <text x="690" y="308" text-anchor="middle" fill="#d6deeb" font-size="11">read_ptr_++ (relaxed)</text>
-  <line x1="540" y1="280" x2="450" y2="280" stroke="#7fdbca" stroke-width="2.5" marker-end="url(#arrowC)"/>
-  <text x="495" y="268" text-anchor="middle" fill="#7fdbca" font-size="11">pop</text>
+  <!-- ===== Consumer ===== -->
+  <rect x="560" y="224" width="340" height="100" rx="10" fill="#01111f" stroke="#7fdbca" stroke-width="2"/>
+  <text x="730" y="252" text-anchor="middle" fill="#7fdbca" font-size="15" font-weight="bold">CONSUMER (1 thread only)</text>
+  <text x="730" y="284" text-anchor="middle" fill="#d6deeb" font-size="14">acquire-loads the index,</text>
+  <text x="730" y="308" text-anchor="middle" fill="#d6deeb" font-size="14">then reads the slot</text>
+  <line x1="560" y1="274" x2="480" y2="274" stroke="#7fdbca" stroke-width="2.5" marker-end="url(#arrowC)"/>
+  <text x="520" y="260" text-anchor="middle" fill="#7fdbca" font-size="13">pop</text>
 
-  <!-- Why it works -->
-  <rect x="60" y="350" width="780" height="100" rx="10" fill="#0b2942" stroke="#addb67" stroke-width="2"/>
-  <text x="450" y="376" text-anchor="middle" fill="#addb67" font-size="13" font-weight="bold">WHY IT IS CORRECT WITHOUT LOCKS</text>
-  <text x="450" y="400" text-anchor="middle" fill="#d6deeb" font-size="12">each index is written by exactly ONE thread - no two threads ever race on it</text>
-  <text x="450" y="420" text-anchor="middle" fill="#d6deeb" font-size="12">release-store of write_ptr synchronizes-with the acquire-load: the slot data</text>
-  <text x="450" y="440" text-anchor="middle" fill="#d6deeb" font-size="12">is visible before the consumer reads it (Ch. 7's HB edge)</text>
+  <!-- ===== Why it works ===== -->
+  <rect x="60" y="360" width="840" height="146" rx="10" fill="#0b2942" stroke="#addb67" stroke-width="2"/>
+  <text x="480" y="388" text-anchor="middle" fill="#addb67" font-size="15" font-weight="bold">WHY IT IS CORRECT WITHOUT LOCKS</text>
+  <text x="480" y="420" text-anchor="middle" fill="#d6deeb" font-size="14">each index is written by exactly ONE thread -</text>
+  <text x="480" y="444" text-anchor="middle" fill="#d6deeb" font-size="14">no two threads ever race on it</text>
+  <text x="480" y="472" text-anchor="middle" fill="#d6deeb" font-size="14">release-store of the write index synchronizes-with</text>
+  <text x="480" y="496" text-anchor="middle" fill="#d6deeb" font-size="14">the acquire-load: the slot data is visible first</text>
 
   <defs>
     <marker id="arrowY" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">

@@ -1,47 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" font-family="'JetBrains Mono','Fira Code','SF Mono',Menlo,Consolas,monospace">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" font-family="'JetBrains Mono','Fira Code','SF Mono',Menlo,Consolas,monospace">
   <!-- Night Owl background panel -->
-  <rect x="0" y="0" width="900" height="420" rx="12" fill="#011627" stroke="#1d3b53" stroke-width="2"/>
-  <text x="450" y="40" text-anchor="middle" fill="#82aaff" font-size="16" font-weight="bold" letter-spacing="1">MOVE SEMANTICS: TRANSFER, NOT COPY</text>
+  <rect x="0" y="0" width="960" height="500" rx="12" fill="#011627" stroke="#1d3b53" stroke-width="2"/>
+  <text x="480" y="44" text-anchor="middle" fill="#82aaff" font-size="18" font-weight="bold" letter-spacing="1">MOVE SEMANTICS: TRANSFER, NOT COPY</text>
 
-  <!-- Stack objects -->
-  <text x="60" y="80" fill="#addb67" font-size="13" font-weight="bold">STACK (automatic objects)</text>
+  <!-- ===== Stack objects ===== -->
+  <text x="60" y="86" fill="#addb67" font-size="15" font-weight="bold">STACK (automatic objects)</text>
 
-  <!-- Source object -->
-  <rect x="60" y="96" width="340" height="130" rx="10" fill="#01111f" stroke="#7fdbca" stroke-width="2"/>
-  <text x="230" y="120" text-anchor="middle" fill="#7fdbca" font-size="13" font-weight="bold">src (Buffer)</text>
-  <text x="120" y="150" text-anchor="middle" fill="#d6deeb" font-size="12">data_ =</text>
-  <rect x="180" y="136" width="120" height="26" rx="6" fill="#0b2942" stroke="#f78c6c" stroke-width="1.5"/>
-  <text x="240" y="153" text-anchor="middle" fill="#f78c6c" font-size="12">0x7f00..a0</text>
-  <text x="120" y="192" text-anchor="middle" fill="#d6deeb" font-size="12">size_ = 1024</text>
-  <text x="230" y="216" text-anchor="middle" fill="#637777" font-size="11">after move: data_ = nullptr</text>
+  <!-- Source -->
+  <rect x="60" y="100" width="360" height="150" rx="10" fill="#01111f" stroke="#7fdbca" stroke-width="2"/>
+  <text x="240" y="128" text-anchor="middle" fill="#7fdbca" font-size="15" font-weight="bold">src (Buffer)</text>
+  <text x="112" y="162" text-anchor="middle" fill="#d6deeb" font-size="14">data_ =</text>
+  <rect x="170" y="146" width="150" height="30" rx="6" fill="#0b2942" stroke="#f78c6c" stroke-width="1.5"/>
+  <text x="245" y="166" text-anchor="middle" fill="#f78c6c" font-size="13">0x7f00..a0</text>
+  <text x="112" y="214" text-anchor="middle" fill="#d6deeb" font-size="14">size_ = 1024</text>
+  <text x="240" y="240" text-anchor="middle" fill="#637777" font-size="13">after move: data_ = nullptr</text>
 
   <!-- Move arrow -->
-  <line x1="410" y1="161" x2="480" y2="161" stroke="#82aaff" stroke-width="3" marker-end="url(#arrowB)"/>
-  <text x="445" y="148" text-anchor="middle" fill="#82aaff" font-size="12" font-weight="bold">std::move</text>
-  <text x="445" y="180" text-anchor="middle" fill="#637777" font-size="11">pointer stolen,</text>
-  <text x="445" y="194" text-anchor="middle" fill="#637777" font-size="11">zero bytes copied</text>
+  <line x1="430" y1="170" x2="500" y2="170" stroke="#82aaff" stroke-width="3" marker-end="url(#arrowB)"/>
+  <text x="465" y="156" text-anchor="middle" fill="#82aaff" font-size="14" font-weight="bold">std::move</text>
+  <text x="465" y="192" text-anchor="middle" fill="#637777" font-size="13">pointer stolen,</text>
+  <text x="465" y="208" text-anchor="middle" fill="#637777" font-size="13">zero bytes copied</text>
 
-  <!-- Dest object -->
-  <rect x="500" y="96" width="340" height="130" rx="10" fill="#01111f" stroke="#addb67" stroke-width="2"/>
-  <text x="670" y="120" text-anchor="middle" fill="#addb67" font-size="13" font-weight="bold">dst (Buffer)</text>
-  <text x="560" y="150" text-anchor="middle" fill="#d6deeb" font-size="12">data_ =</text>
-  <rect x="620" y="136" width="120" height="26" rx="6" fill="#0b2942" stroke="#f78c6c" stroke-width="1.5"/>
-  <text x="680" y="153" text-anchor="middle" fill="#f78c6c" font-size="12">0x7f00..a0</text>
-  <text x="560" y="192" text-anchor="middle" fill="#d6deeb" font-size="12">size_ = 1024</text>
-  <text x="670" y="216" text-anchor="middle" fill="#637777" font-size="11">now owns the heap block</text>
+  <!-- Dest -->
+  <rect x="540" y="100" width="360" height="150" rx="10" fill="#01111f" stroke="#addb67" stroke-width="2"/>
+  <text x="720" y="128" text-anchor="middle" fill="#addb67" font-size="15" font-weight="bold">dst (Buffer)</text>
+  <text x="592" y="162" text-anchor="middle" fill="#d6deeb" font-size="14">data_ =</text>
+  <rect x="650" y="146" width="150" height="30" rx="6" fill="#0b2942" stroke="#f78c6c" stroke-width="1.5"/>
+  <text x="725" y="166" text-anchor="middle" fill="#f78c6c" font-size="13">0x7f00..a0</text>
+  <text x="592" y="214" text-anchor="middle" fill="#d6deeb" font-size="14">size_ = 1024</text>
+  <text x="720" y="240" text-anchor="middle" fill="#637777" font-size="13">now owns the heap block</text>
 
-  <!-- Heap block -->
-  <rect x="60" y="270" width="620" height="90" rx="10" fill="#0b2942" stroke="#f78c6c" stroke-width="2"/>
-  <text x="370" y="296" text-anchor="middle" fill="#f78c6c" font-size="13" font-weight="bold">HEAP: one 4 KB block at 0x7f00..a0 (allocated by new[])</text>
-  <text x="370" y="322" text-anchor="middle" fill="#d6deeb" font-size="12">one owner at all times - the pointer value is transferred,</text>
-  <text x="370" y="342" text-anchor="middle" fill="#d6deeb" font-size="12">never duplicated. If it were copied, two dtors would free it twice.</text>
+  <!-- ===== Heap block ===== -->
+  <rect x="60" y="290" width="620" height="100" rx="10" fill="#0b2942" stroke="#f78c6c" stroke-width="2"/>
+  <text x="370" y="320" text-anchor="middle" fill="#f78c6c" font-size="15" font-weight="bold">HEAP: one 4 KB block at 0x7f00..a0</text>
+  <text x="370" y="350" text-anchor="middle" fill="#d6deeb" font-size="14">one owner at all times - the pointer is transferred,</text>
+  <text x="370" y="374" text-anchor="middle" fill="#d6deeb" font-size="14">never duplicated. A copy would double-free.</text>
 
-  <!-- Right note -->
-  <rect x="700" y="270" width="140" height="90" rx="10" fill="#01111f" stroke="#c792ea" stroke-width="2"/>
-  <text x="770" y="296" text-anchor="middle" fill="#c792ea" font-size="11" font-weight="bold">RAII</text>
-  <text x="770" y="316" text-anchor="middle" fill="#d6deeb" font-size="11">resource tied to</text>
-  <text x="770" y="332" text-anchor="middle" fill="#d6deeb" font-size="11">lifetime; dtor</text>
-  <text x="770" y="348" text-anchor="middle" fill="#d6deeb" font-size="11">always frees it</text>
+  <!-- ===== Right: RAII note ===== -->
+  <rect x="720" y="290" width="180" height="100" rx="10" fill="#01111f" stroke="#c792ea" stroke-width="2"/>
+  <text x="810" y="322" text-anchor="middle" fill="#c792ea" font-size="15" font-weight="bold">RAII</text>
+  <text x="810" y="350" text-anchor="middle" fill="#d6deeb" font-size="13">resource tied to</text>
+  <text x="810" y="372" text-anchor="middle" fill="#d6deeb" font-size="13">dtor frees on exit</text>
+
+  <!-- ===== Bottom rules ===== -->
+  <rect x="60" y="420" width="840" height="56" rx="10" fill="#01111f" stroke="#addb67" stroke-width="2"/>
+  <text x="480" y="446" text-anchor="middle" fill="#addb67" font-size="14" font-weight="bold">THE RULES</text>
+  <text x="480" y="468" text-anchor="middle" fill="#d6deeb" font-size="14">moves are noexcept | moved-from is valid but unspecified | self-move is safe</text>
 
   <defs>
     <marker id="arrowB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">

@@ -1,46 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" font-family="'JetBrains Mono','Fira Code','SF Mono',Menlo,Consolas,monospace">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="'JetBrains Mono','Fira Code','SF Mono',Menlo,Consolas,monospace">
   <!-- Night Owl background panel -->
-  <rect x="0" y="0" width="900" height="480" rx="12" fill="#011627" stroke="#1d3b53" stroke-width="2"/>
-  <text x="450" y="40" text-anchor="middle" fill="#82aaff" font-size="16" font-weight="bold" letter-spacing="1">CUDA FROM A SYSTEMS PERSPECTIVE</text>
+  <rect x="0" y="0" width="960" height="540" rx="12" fill="#011627" stroke="#1d3b53" stroke-width="2"/>
+  <text x="480" y="44" text-anchor="middle" fill="#82aaff" font-size="18" font-weight="bold" letter-spacing="1">CUDA FROM A SYSTEMS PERSPECTIVE</text>
 
-  <!-- Host side -->
-  <rect x="60" y="70" width="360" height="170" rx="10" fill="#01111f" stroke="#addb67" stroke-width="2"/>
-  <text x="240" y="94" text-anchor="middle" fill="#addb67" font-size="13" font-weight="bold">HOST (CPU, your process)</text>
-  <text x="240" y="122" text-anchor="middle" fill="#d6deeb" font-size="11">CUDA Runtime API (cudaMalloc, cudaMemcpy)</text>
-  <text x="240" y="142" text-anchor="middle" fill="#d6deeb" font-size="11">  |  wraps the Driver API (cuMemCreate, cuLaunchKernel)</text>
-  <text x="240" y="164" text-anchor="middle" fill="#d6deeb" font-size="11">  |  the kernel is LAUNCHED: grid/block config + stream</text>
-  <text x="240" y="184" text-anchor="middle" fill="#d6deeb" font-size="11">  |  launch is ASYNC: ~3-10 us, then the host moves on</text>
-  <text x="240" y="206" text-anchor="middle" fill="#d6deeb" font-size="11">  v  streams, events, graphs order the work</text>
+  <!-- ===== Host ===== -->
+  <rect x="60" y="72" width="400" height="200" rx="10" fill="#01111f" stroke="#addb67" stroke-width="2"/>
+  <text x="260" y="100" text-anchor="middle" fill="#addb67" font-size="15" font-weight="bold">HOST (CPU, your process)</text>
+  <text x="260" y="134" text-anchor="middle" fill="#d6deeb" font-size="14">CUDA Runtime API</text>
+  <text x="260" y="158" text-anchor="middle" fill="#d6deeb" font-size="14">cudaMalloc, cudaMemcpy, launches</text>
+  <text x="260" y="190" text-anchor="middle" fill="#637777" font-size="13">wraps the Driver API (cuMemCreate,</text>
+  <text x="260" y="212" text-anchor="middle" fill="#637777" font-size="13">cuLaunchKernel) - the systems layer</text>
+  <text x="260" y="240" text-anchor="middle" fill="#637777" font-size="13">launches are ASYNC: ~3-10 us, then</text>
+  <text x="260" y="260" text-anchor="middle" fill="#637777" font-size="13">the host moves on</text>
 
-  <!-- Device side -->
-  <rect x="500" y="70" width="340" height="170" rx="10" fill="#01111f" stroke="#7fdbca" stroke-width="2"/>
-  <text x="670" y="94" text-anchor="middle" fill="#7fdbca" font-size="13" font-weight="bold">DEVICE (GPU, your other machine)</text>
-  <text x="670" y="122" text-anchor="middle" fill="#d6deeb" font-size="11">own address space, own DRAM, own scheduler</text>
-  <text x="670" y="142" text-anchor="middle" fill="#d6deeb" font-size="11">kernels run in WARPS on STREAMING</text>
-  <text x="670" y="162" text-anchor="middle" fill="#d6deeb" font-size="11">MULTIPROCESSORS (Ch. 2 of the GPU book)</text>
-  <text x="670" y="184" text-anchor="middle" fill="#d6deeb" font-size="11">no malloc in kernels: memory is a systems concern</text>
-  <text x="670" y="204" text-anchor="middle" fill="#d6deeb" font-size="11">the driver translates: kernel -> PTX -> SASS</text>
+  <!-- ===== Device ===== -->
+  <rect x="500" y="72" width="400" height="200" rx="10" fill="#01111f" stroke="#7fdbca" stroke-width="2"/>
+  <text x="700" y="100" text-anchor="middle" fill="#7fdbca" font-size="15" font-weight="bold">DEVICE (GPU, your other machine)</text>
+  <text x="700" y="134" text-anchor="middle" fill="#d6deeb" font-size="14">own address space, own DRAM,</text>
+  <text x="700" y="158" text-anchor="middle" fill="#d6deeb" font-size="14">own scheduler</text>
+  <text x="700" y="190" text-anchor="middle" fill="#637777" font-size="13">kernels run in warps on streaming</text>
+  <text x="700" y="212" text-anchor="middle" fill="#637777" font-size="13">multiprocessors</text>
+  <text x="700" y="240" text-anchor="middle" fill="#637777" font-size="13">no malloc in kernels: memory is</text>
+  <text x="700" y="260" text-anchor="middle" fill="#637777" font-size="13">a systems concern</text>
 
-  <!-- Memory pyramid -->
-  <rect x="60" y="270" width="200" height="56" rx="8" fill="#01111f" stroke="#addb67" stroke-width="2"/>
-  <text x="160" y="294" text-anchor="middle" fill="#addb67" font-size="12" font-weight="bold">registers / shared</text>
-  <text x="160" y="312" text-anchor="middle" fill="#d6deeb" font-size="10">fastest, per-SM</text>
+  <!-- ===== Memory pyramid ===== -->
+  <rect x="60" y="278" width="240" height="72" rx="8" fill="#01111f" stroke="#addb67" stroke-width="2"/>
+  <text x="180" y="306" text-anchor="middle" fill="#addb67" font-size="14" font-weight="bold">registers / shared</text>
+  <text x="180" y="330" text-anchor="middle" fill="#d6deeb" font-size="13">fastest, per-SM</text>
 
-  <rect x="60" y="334" width="200" height="56" rx="8" fill="#01111f" stroke="#ffcb8b" stroke-width="2"/>
-  <text x="160" y="358" text-anchor="middle" fill="#ffcb8b" font-size="12" font-weight="bold">device DRAM (HBM)</text>
-  <text x="160" y="376" text-anchor="middle" fill="#d6deeb" font-size="10">cudaMalloc / VMM handles</text>
+  <rect x="60" y="362" width="240" height="72" rx="8" fill="#01111f" stroke="#ffcb8b" stroke-width="2"/>
+  <text x="180" y="390" text-anchor="middle" fill="#ffcb8b" font-size="14" font-weight="bold">device DRAM (HBM)</text>
+  <text x="180" y="414" text-anchor="middle" fill="#d6deeb" font-size="13">cudaMalloc / VMM handles</text>
 
-  <rect x="60" y="398" width="200" height="56" rx="8" fill="#01111f" stroke="#f78c6c" stroke-width="2"/>
-  <text x="160" y="422" text-anchor="middle" fill="#f78c6c" font-size="12" font-weight="bold">host pinned / UM</text>
-  <text x="160" y="440" text-anchor="middle" fill="#d6deeb" font-size="10">pinned = DMA-able, no staging</text>
+  <rect x="60" y="446" width="240" height="72" rx="8" fill="#01111f" stroke="#f78c6c" stroke-width="2"/>
+  <text x="180" y="474" text-anchor="middle" fill="#f78c6c" font-size="13" font-weight="bold">host pinned / unified memory</text>
+  <text x="180" y="498" text-anchor="middle" fill="#d6deeb" font-size="13">pinned = DMA-able, no staging</text>
 
-  <!-- Right: latency -->
-  <rect x="320" y="270" width="520" height="180" rx="10" fill="#0b2942" stroke="#82aaff" stroke-width="2"/>
-  <text x="580" y="296" text-anchor="middle" fill="#82aaff" font-size="13" font-weight="bold">THE NUMBERS A SYSTEMS ENGINEER CARRIES</text>
-  <text x="580" y="326" text-anchor="middle" fill="#d6deeb" font-size="11">kernel launch: ~3-10 us (async, host overhead)</text>
-  <text x="580" y="348" text-anchor="middle" fill="#d6deeb" font-size="11">cudaMemcpy H->D 100 MB: ~10-20 us at 5-10 GB/s (pinned)</text>
-  <text x="580" y="370" text-anchor="middle" fill="#d6deeb" font-size="11">cudaStreamSynchronize: waits for ALL prior work</text>
-  <text x="580" y="392" text-anchor="middle" fill="#d6deeb" font-size="11">CUDA Graphs: capture the DAG once, replay in ~1-2 us</text>
-  <text x="580" y="414" text-anchor="middle" fill="#d6deeb" font-size="11">Unified Memory: page migration on demand (latency tax)</text>
-  <text x="580" y="436" text-anchor="middle" fill="#637777" font-size="11">the launch latency > kernel time problem is WHY graphs exist (Ch. 14)</text>
+  <!-- ===== Numbers ===== -->
+  <rect x="340" y="278" width="560" height="240" rx="10" fill="#0b2942" stroke="#82aaff" stroke-width="2"/>
+  <text x="620" y="306" text-anchor="middle" fill="#82aaff" font-size="15" font-weight="bold">THE NUMBERS A SYSTEMS ENGINEER CARRIES</text>
+  <text x="620" y="340" text-anchor="middle" fill="#d6deeb" font-size="14">kernel launch: ~3-10 us (async, host overhead)</text>
+  <text x="620" y="366" text-anchor="middle" fill="#d6deeb" font-size="14">cudaMemcpy H-&gt;D 100 MB: ~10-20 us pinned</text>
+  <text x="620" y="392" text-anchor="middle" fill="#d6deeb" font-size="14">cudaStreamSynchronize: waits for all prior work</text>
+  <text x="620" y="418" text-anchor="middle" fill="#d6deeb" font-size="14">CUDA Graphs: capture the DAG once, replay in ~1-2 us</text>
+  <text x="620" y="444" text-anchor="middle" fill="#d6deeb" font-size="14">Unified Memory: page migration on demand (a tax)</text>
+  <text x="620" y="478" text-anchor="middle" fill="#637777" font-size="13">launch latency &gt; kernel time is WHY graphs exist (Ch. 14)</text>
+  <text x="620" y="500" text-anchor="middle" fill="#637777" font-size="13">streams + events = happens-before on the GPU</text>
 </svg>

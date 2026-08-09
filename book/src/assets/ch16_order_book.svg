@@ -45,7 +45,7 @@
   <line x1="615" y1="280" x2="615" y2="330" stroke="#addb67" stroke-width="2.5" marker-end="url(#arrowC2)"/>
   <rect x="500" y="336" width="340" height="60" rx="10" fill="#01111f" stroke="#addb67" stroke-width="2"/>
   <text x="670" y="360" text-anchor="middle" fill="#addb67" font-size="12" font-weight="bold">TRADES (price-time priority, FIFO)</text>
-  <text x="670" y="380" text-anchor="middle" fill="#d6deeb" font-size="11">trades recorded in a preallocated buffer - same discipline as the book</text>
+  <text x="670" y="380" text-anchor="middle" fill="#d6deeb" font-size="11">trades in a preallocated buffer - same discipline</text>
 
   <!-- Bottom -->
   <rect x="60" y="420" width="780" height="52" rx="10" fill="#01111f" stroke="#c792ea" stroke-width="2"/>
